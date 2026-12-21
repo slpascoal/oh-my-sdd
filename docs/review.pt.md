@@ -1,6 +1,6 @@
 # Code Review Multi-modelo (Council)
 
-No fim de uma implementação MEDIUM/LARGE, o `oh-my-sdd-implement` pode submeter o diff da feature a um **conselho multi-modelo**: vários modelos (os `/model` que você usa via LiteLLM) revisam a mesma mudança em paralelo, cada um por uma lente (persona) distinta, e passam por três fases — advice, critique, revisão — com **grounding** contra o fonte real para rejeitar citações `path:line` fabricadas.
+No fim de uma implementação MEDIUM/LARGE, o `oh-my-sdd-implement` pode submeter o diff da feature a um **conselho multi-modelo**: vários modelos (`/model`) revisam a mesma mudança em paralelo, cada um por uma lente (persona) distinta, e passam por três fases — advice, critique, revisão — com **grounding** contra o fonte real para rejeitar citações `path:line` fabricadas.
 
 O conselho é **aditivo** ao gate de sensors existente — nunca substitui a evidência executável.
 

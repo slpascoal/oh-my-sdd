@@ -1,6 +1,6 @@
 # Multi-Model Code Review (Council)
 
-At the end of a MEDIUM/LARGE implementation, `oh-my-sdd-implement` can submit the feature's diff to a **multi-model council**: several models (the `/model` set you use via LiteLLM) review the same change in parallel, each through a distinct lens (persona), then run through three phases — advice, critique, revision — with **grounding** against the real source to reject fabricated `path:line` citations.
+At the end of a MEDIUM/LARGE implementation, `oh-my-sdd-implement` can submit the feature's diff to a **multi-model council**: several models (`/model`) review the same change in parallel, each through a distinct lens (persona), then run through three phases — advice, critique, revision — with **grounding** against the real source to reject fabricated `path:line` citations.
 
 The council is **additive** to the existing sensor gate — it never replaces executable evidence.
 

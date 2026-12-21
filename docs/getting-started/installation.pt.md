@@ -13,7 +13,7 @@ npx oh-my-sdd install
 
 Esta é uma **instalação global de fato** — sempre escreve em `~/.claude/skills/`, independente do diretório em que você rodar o comando. Você só precisa rodar isso uma vez por máquina.
 
-Rodar o comando instala 6 skills:
+Rodar o comando instala 8 skills:
 
 | Skill | Pasta |
 |---|---|
@@ -34,7 +34,7 @@ Se as skills já estiverem instaladas, a CLI pergunta se você quer reinstalar/a
 npx oh-my-sdd status
 ```
 
-Isso reporta quais das 6 skills estão presentes, e se algum arquivo instalado foi modificado manualmente desde a instalação (usando um manifest SHA-256 salvo em `~/.claude/skills/.oh-my-sdd-manifest.json`).
+Isso reporta quais das 8 skills estão presentes, e se algum arquivo instalado foi modificado manualmente desde a instalação (usando um manifest SHA-256 salvo em `~/.claude/skills/.oh-my-sdd-manifest.json`).
 
 ## Desinstalar
 

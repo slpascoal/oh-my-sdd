@@ -108,3 +108,5 @@ Ative a skill `oh-my-sdd-tasks` passando o slug. Ela é responsável pelo checkp
 ## Phase 7 — Ativar `oh-my-sdd-implement`
 
 Ative a skill `oh-my-sdd-implement` passando o slug. Ao final, repasse ao usuário o resumo que ela retornar (tarefas implementadas e critérios de aceite atendidos).
+
+O `oh-my-sdd-implement` aplica, na sua Phase 3, o **code review multi-modelo** (`oh-my-sdd-review` → `npx oh-my-sdd review run <slug>`), dirigido pela config em `.oh-my-sdd/config/review.json`. O usuário configura isso a qualquer momento com `oh-my-sdd-review-config` (liga/desliga o "revisar sempre" e escolhe os modelos `/model` revisores). Essa config é opcional: sem `review.json`, o fluxo segue sem council.

@@ -1,6 +1,6 @@
 # Referência da CLI
 
-O `oh-my-sdd` traz uma CLI pequena, invocada via `npx`, que gerencia a instalação global das 6 skills.
+O `oh-my-sdd` traz uma CLI pequena, invocada via `npx`, que gerencia a instalação global das 8 skills.
 
 ## `install`
 
@@ -8,7 +8,7 @@ O `oh-my-sdd` traz uma CLI pequena, invocada via `npx`, que gerencia a instalaç
 npx oh-my-sdd install
 ```
 
-Instala (ou reinstala) as 6 skills em `~/.claude/skills/`, junto com uma cópia da base de conhecimento dentro de cada uma, e grava um manifest de integridade em `~/.claude/skills/.oh-my-sdd-manifest.json`. Se as skills já estiverem instaladas, pede confirmação antes de reinstalar.
+Instala (ou reinstala) as 8 skills em `~/.claude/skills/`, junto com uma cópia da base de conhecimento dentro de cada uma, e grava um manifest de integridade em `~/.claude/skills/.oh-my-sdd-manifest.json`. Se as skills já estiverem instaladas, pede confirmação antes de reinstalar.
 
 ## `status`
 
@@ -19,7 +19,7 @@ npx oh-my-sdd status
 Reporta:
 
 - Se o `oh-my-sdd` está instalado, e a versão do pacote instalada.
-- Quais das 6 skills estão presentes (`✓`) ou ausentes (`✗`).
+- Quais das 8 skills estão presentes (`✓`) ou ausentes (`✗`).
 - Se algum arquivo instalado foi modificado manualmente desde a instalação (comparado contra o manifest SHA-256) — apenas informativo, nada é sobrescrito.
 
 ## `uninstall`

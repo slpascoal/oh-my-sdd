@@ -69,7 +69,13 @@ Ao concluir todas as tarefas (ou ao pausar por um conflito), **antes de qualquer
 
 **Arquivamento da session:** com todas as tarefas `[x]` e sensors obrigatórios passando (ou sem `sensors.json`), mova o session para `.oh-my-sdd/runtime/sessions/archived/<slug>.json` com `"status": "done"` — assim sessões novas não retomam features fechadas. Se pausou por conflito, mantenha o session com `"status": "paused"` e o motivo.
 
-**Review opcional (MEDIUM/LARGE):** antes dos sensors, ofereça revisão de contexto fresco usando a skill `code-review` (ou comando equivalente do ambiente), passando `spec.md`, `plan.md`, `tasks.md` e o diff da feature. Se o usuário aceitar, corrija findings **Critical/Important** em um único passe, cada correção verificada por teste que falhou primeiro, e rode a suíte. Review é oferta, não checkpoint; findings Minor vão para o relatório.
+**Review multi-modelo (MEDIUM/LARGE):** antes dos sensors, consulte `.oh-my-sdd/config/review.json`:
+
+- Se `enabled: true` e `alwaysRun: true`: ative `oh-my-sdd-review` (conselho multi-modelo via `npx oh-my-sdd review run <slug>`) automaticamente sobre o diff da feature. `CHANGES_REQUESTED` com findings **Critical/Important** fundamentados vira gate: corrija em um único passe, cada correção verificada por teste que falhou primeiro.
+- Se `enabled: true` e `alwaysRun: false`: ofereça `oh-my-sdd-review` no lugar da antiga oferta de `code-review` single-model (oferta, não checkpoint).
+- Se `review.json` ausente/inválido/desabilitado: trate como sem review — siga direto ao sensor, sem perguntar.
+
+Findings Minor e o relatório do council vão para o relatório final; nunca bloqueiam sozinhos.
 
 1. Execute `npx oh-my-sdd sensor run <slug>` (via `Bash`). Este comando roda os sensors declarados em `.oh-my-sdd/config/sensors.json` e grava evidências em `.oh-my-sdd/runtime/sensors/<slug>/`.
 2. **Gate bloqueante:** se qualquer sensor `required: true` falhar, **não emita o relatório final** — apresente a saída do sensor ao usuário, sugira a correção e só re-emita o relatório após nova execução com passagem. Sensor obrigatório que não pode executar (comando inexistente/timeout) também bloqueia, com motivo claro.

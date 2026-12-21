@@ -12,7 +12,7 @@ A set of global Claude Code skills that rigorously enforce **Spec-Driven Develop
 npx oh-my-sdd install
 ```
 
-This installs the 6 skills globally in `~/.claude/skills/`, available in any project opened in Claude Code — installation does not depend on the directory the command is run from.
+This installs the 8 skills globally in `~/.claude/skills/`, available in any project opened in Claude Code — installation does not depend on the directory the command is run from.
 
 ## Architecture
 
@@ -42,8 +42,8 @@ Once installed, the flow is automatically discovered by Claude Code whenever a t
 ## Other commands
 
 ```bash
-npx oh-my-sdd status      # shows which of the 6 skills are installed and whether any file was manually modified
-npx oh-my-sdd uninstall   # removes the 6 skills from ~/.claude/skills/
+npx oh-my-sdd status      # shows which of the 8 skills are installed and whether any file was manually modified
+npx oh-my-sdd uninstall   # removes the 8 skills from ~/.claude/skills/
 ```
 
 ## Adaptive scale

@@ -25,6 +25,8 @@ Você atua como Engenheiro Node.js Sênior especializado em tooling de desenvolv
 - **Segredos:** **nunca** hardcodar tokens/credenciais. O pacote não tem rede como requisito — **nunca** adicionar chamadas de rede sem aprovação explícita.
 - **Escrita de arquivos:** toda escrita fora de `.oh-my-sdd/` e `~/.claude/skills/` exige aprovação do usuário. O instalador **sempre** faz backup/hash antes de sobrescrever skills existentes (padrão `status.js` de detecção de modificação manual).
 - **Paths:** **sempre** resolver paths com `path.resolve`/`join` a partir de `import.meta.url` ou `process.cwd()`; nunca concatenar strings brutas de usuário em paths de escrita.
+- **Multi-modelo (council/review):** o gate de revisão pode spawnar o CLI `claude -p --model <id>` via `child_process` (built-in) para instanciar cada modelo revisor em paralelo. Isso **reutiliza** a config/auth de modelo já ativa do usuário (LiteLLM via `/model`) — **nunca** hardcoda token, **nunca** adiciona biblioteca de rede ao pacote, e **nunca** extrapola o pacote para acesso à rede próprio.
+- **Escopo de escrita do review:** toda saída do council/review multi-modelo fica restrita a `.oh-my-sdd/runtime/review/<slug>/` (evidências) e `.oh-my-sdd/config/review.json` (config). O script de grounding lê arquivos do projeto mas **nunca** escreve fora desses dois caminhos.
 
 ## §5. Qualidade e Testes
 

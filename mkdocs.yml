@@ -77,4 +77,5 @@ nav:
       - Change Hygiene: concepts/change-hygiene.md
       - Execution Discipline: concepts/execution-discipline.md
   - CLI Reference: cli.md
+  - Code Review (Council): review.md
   - Safety & Data: safety.md

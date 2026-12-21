@@ -14,11 +14,16 @@
     "skill",
     "agents"
   ],
+  "scripts": {
+    "build:ui": "npm --prefix ui run generate",
+    "prepack": "node scripts/prepack-ui.mjs"
+  },
   "files": [
     "bin/",
     "lib/",
     "skills/",
     "knowledge/",
+    "ui/.output/public",
     "README.md",
     "LICENSE"
   ],

@@ -19,6 +19,7 @@ const commands = {
   report: () => import('../lib/commands/report.js'),
   export: () => import('../lib/commands/export.js'),
   review: () => import('../lib/commands/review.js'),
+  ui: () => import('../lib/commands/ui.js'),
 };
 
 if (!command || command === '--help' || command === '-h') {
@@ -37,6 +38,7 @@ if (!command || command === '--help' || command === '-h') {
     report       Portfólio das features SDD do projeto (fase, progresso, pendências)
     export       Exporta as regras SDD para outra ferramenta: export cursor|codex|gemini|windsurf|zed
     review       Council multi-modelo: review run <slug> [--dry-run] | config
+    ui           Interface web local: ui serve | ensure | stop | status | install | uninstall
 
   Documentação: https://github.com/slpascoal/oh-my-sdd
   `);

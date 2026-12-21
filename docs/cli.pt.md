@@ -83,3 +83,15 @@ npx oh-my-sdd export <tool>
 ```
 
 Grava as regras SDD destiladas (pipeline, checkpoints bloqueantes, layout `.oh-my-sdd/`, regra de evidência) na superfície de regras de outra ferramenta de IA: `cursor` (`.cursor/rules/oh-my-sdd.mdc`), `windsurf` (`.windsurf/rules/oh-my-sdd.md`), `zed` (`.zed/rules/oh-my-sdd.md`), `codex` (seção marcada em `AGENTS.md`), `gemini` (seção marcada em `GEMINI.md`). Superfícies own-file são arquivos nossos (sobrescrita segura); superfícies de seção fazem merge idempotente entre marcadores `<!-- oh-my-sdd:start|end -->`, preservando conteúdo de terceiros. Ferramenta não suportada: lista suportadas e exit 1. Conteúdo exportado é tool-agnostic — sem precondição de cliente.
+
+## `ui`
+
+```bash
+npx oh-my-sdd ui serve [--port N] [--open]
+npx oh-my-sdd ui ensure [--hook]
+npx oh-my-sdd ui stop
+npx oh-my-sdd ui status
+npx oh-my-sdd ui install | uninstall
+```
+
+Interface web local (Nuxt 4 + Nuxt UI, servida em localhost) para configurar o council de review e visualizar projetos, constitutions e specs das features. `ui install` registra um hook global `SessionStart` merge-safe para a interface subir automaticamente ao iniciar uma sessão de agente num projeto. Veja [Interface web local](ui.pt.md) para o fluxo completo, variáveis de ambiente e limites de segurança.

@@ -83,3 +83,15 @@ npx oh-my-sdd export <tool>
 ```
 
 Writes the distilled SDD rules (pipeline, blocking checkpoints, `.oh-my-sdd/` layout, evidence rule) to another AI tool's rule surface: `cursor` (`.cursor/rules/oh-my-sdd.mdc`), `windsurf` (`.windsurf/rules/oh-my-sdd.md`), `zed` (`.zed/rules/oh-my-sdd.md`), `codex` (marked section in `AGENTS.md`), `gemini` (marked section in `GEMINI.md`). File-kind surfaces are owned files (safe overwrite); section-kind surfaces merge idempotently between `<!-- oh-my-sdd:start|end -->` markers, preserving third-party content. Unsupported tool prints the supported list and exits 1. Exported content is tool-agnostic — no client preconditions.
+
+## `ui`
+
+```bash
+npx oh-my-sdd ui serve [--port N] [--open]
+npx oh-my-sdd ui ensure [--hook]
+npx oh-my-sdd ui stop
+npx oh-my-sdd ui status
+npx oh-my-sdd ui install | uninstall
+```
+
+Local web interface (Nuxt 4 + Nuxt UI, served from localhost) to configure the review council and browse projects, constitutions and feature specs. `ui install` registers a merge-safe global `SessionStart` hook so the interface is brought up automatically when an agent session starts in a project. See [Local Web UI](ui.md) for the full flow, environment variables and safety boundaries.

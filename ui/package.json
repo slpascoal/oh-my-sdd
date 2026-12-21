@@ -1,0 +1,29 @@
+{
+  "name": "oh-my-sdd-ui",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.3"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "postinstall": "nuxt prepare",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2.0",
+    "@nuxt/ui": "^4.13.3",
+    "isomorphic-dompurify": "^4.10.0",
+    "marked": "^18.4.2",
+    "nuxt": "^4.7.1",
+    "tailwindcss": "^4.1.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/test-utils": "^2.6.0",
+    "happy-dom": "^21.0.4",
+    "vitest": "^5.1.2"
+  }
+}

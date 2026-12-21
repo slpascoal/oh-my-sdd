@@ -122,6 +122,18 @@ npx oh-my-sdd hook uninstall        # removes only oh-my-sdd entries
 
 When a session starts with an implementation in progress, you get a one-line resume hint (`feature X, N/M tasks — resume with /oh-my-sdd-implement <slug>`); when a response ends with an active workflow, a short next-step reminder. Fully informative: hooks are fail-silent (exit 0, never block), read only `.oh-my-sdd/runtime/`, and merge into `.claude/settings.json` without touching third-party hooks.
 
+## Local web UI (Nuxt 4 + Nuxt UI)
+
+A local browser interface served on `127.0.0.1` by the CLI itself — configure the review council and browse projects, constitutions and feature specs (with a short "what was asked" / "what was built" summary) without leaving the browser:
+
+```bash
+npx oh-my-sdd ui serve          # foreground server (default http://127.0.0.1:4780)
+npx oh-my-sdd ui install        # global SessionStart hook: brings the UI up when an agent session starts
+npx oh-my-sdd ui status|stop    # inspect or stop the running instance
+```
+
+The UI edits the same `.oh-my-sdd/config/review.json` contract used by the CLI and never touches specs or code. It follows the system theme by default (`UColorModeSwitch` toggles light/dark), binds to localhost only, and runs on Node ≥ 18.18 (Node 22.22+ is only needed to build `ui/`). See the [Local Web UI docs](https://slpascoal.github.io/oh-my-sdd/ui/).
+
 ## Project layout
 
 Everything oh-my-sdd writes lives under `.oh-my-sdd/` in the target project:

@@ -78,4 +78,5 @@ nav:
       - Execution Discipline: concepts/execution-discipline.md
   - CLI Reference: cli.md
   - Code Review (Council): review.md
+  - Local Web UI: ui.md
   - Safety & Data: safety.md

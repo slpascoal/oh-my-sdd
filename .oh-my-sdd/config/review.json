@@ -1,0 +1,27 @@
+{
+  "enabled": true,
+  "alwaysRun": true,
+  "reviewers": [
+    {
+      "model": "claude-deepseek-v4-pro-0813[1m]",
+      "persona": "code-reviewer"
+    },
+    {
+      "model": "claude-glm-5.3-flash[1m]",
+      "persona": "security-auditor"
+    },
+    {
+      "model": "claude-deepseek-v4.1-flash[1m]",
+      "persona": "test-engineer"
+    },
+    {
+      "model": "claude-glm-5.4[1m]",
+      "persona": "backend-architect"
+    }
+  ],
+  "options": {
+    "maxParallel": 4,
+    "quorum": "veto",
+    "grounding": true
+  }
+}

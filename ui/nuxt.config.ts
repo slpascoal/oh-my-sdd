@@ -8,6 +8,11 @@ export default defineNuxtConfig({
     preference: 'system',
     fallback: 'light',
   },
+  icon: {
+    serverBundle: { collections: ['lucide'] },
+    clientBundle: { scan: true },
+    fallbackToApi: false,
+  },
   app: {
     head: {
       title: 'oh-my-sdd',

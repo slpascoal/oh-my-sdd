@@ -11,16 +11,12 @@
       "persona": "security-auditor"
     },
     {
-      "model": "claude-deepseek-v4.1-flash[1m]",
-      "persona": "test-engineer"
-    },
-    {
       "model": "claude-glm-5.3-flash[1m]",
-      "persona": "backend-architect"
+      "persona": "performance-engineer"
     }
   ],
   "options": {
-    "maxParallel": 2,
+    "maxParallel": 3,
     "quorum": "veto",
     "grounding": true
   }

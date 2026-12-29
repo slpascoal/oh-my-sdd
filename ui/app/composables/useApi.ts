@@ -17,13 +17,62 @@ export interface SpecSummary {
   pedido: string | null
 }
 
+export interface MetricsSession {
+  present: boolean
+  status: string | null
+  phase: string | null
+  startedAt: string | null
+  updatedAt: string | null
+  completedAt: string | null
+  durationMs: number | null
+}
+
+export interface MetricsSeat {
+  model: string
+  persona: string
+  status: string
+  verdict: string
+  findings: number
+  grounded: boolean
+}
+
+export interface MetricsReview {
+  present: boolean
+  rounds: number
+  verdict: string | null
+  durationMs: number | null
+  findingsTotal: number
+  severity: { critical: number; important: number; minor: number; unclassified: number }
+  invalidSeats: number
+  ungroundedTotal: number
+  seats: MetricsSeat[]
+}
+
+export interface MetricsTimelineItem {
+  label: string
+  start: string
+  end: string
+}
+
+export interface SpecMetrics {
+  session: MetricsSession
+  review: MetricsReview
+  tasks: { done: number; total: number; percent: number }
+  rulings: { count: number }
+  artifacts: { spec: boolean; plan: boolean; tasks: boolean; reviewMd: boolean }
+  timeline: MetricsTimelineItem[]
+}
+
 export interface SpecDetail {
   slug: string
   phase: string
+  metrics: SpecMetrics
   tasks: { done: number; total: number; completed: string[] }
   review: {
     verdict: string | null
-    seats: { model: string; persona: string; status: string; verdict: string; findings: string[] }[]
+    startedAt?: string | null
+    finishedAt?: string | null
+    seats: { model: string; persona: string; status: string; verdict: string; findings: string[]; ungrounded?: number }[]
   } | null
   pedido: string | null
   montado: {

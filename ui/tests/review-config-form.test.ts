@@ -53,6 +53,31 @@ describe('ReviewConfigForm', () => {
     expect(wrapper.findAll('select.uselect')).toHaveLength(2)
   })
 
+  it('cada revisor tem botão de lixeira; remover um e salvar emite sem o removido', async () => {
+    const wrapper = mountForm()
+    const removeBtns = wrapper.findAll('button').filter((b) => b.attributes('aria-label') === 'Remover revisor')
+    expect(removeBtns).toHaveLength(2)
+    await removeBtns[0].trigger('click')
+    expect(wrapper.findAll('button').filter((b) => b.attributes('aria-label') === 'Remover revisor')).toHaveLength(1)
+    const saveBtn = wrapper.findAll('button').find((b) => b.text().includes('Salvar configuração'))!
+    await saveBtn.trigger('click')
+    const emitted = wrapper.emitted('save')?.[0]?.[0] as typeof baseConfig
+    expect(emitted.reviewers).toEqual([{ model: 'm2', persona: 'security-auditor' }])
+  })
+
+  it('remover todos os revisores e salvar emite lista vazia', async () => {
+    const wrapper = mountForm()
+    let removeBtns = wrapper.findAll('button').filter((b) => b.attributes('aria-label') === 'Remover revisor')
+    await removeBtns[0].trigger('click')
+    removeBtns = wrapper.findAll('button').filter((b) => b.attributes('aria-label') === 'Remover revisor')
+    await removeBtns[0].trigger('click')
+    expect(wrapper.findAll('button').filter((b) => b.attributes('aria-label') === 'Remover revisor')).toHaveLength(0)
+    const saveBtn = wrapper.findAll('button').find((b) => b.text().includes('Salvar configuração'))!
+    await saveBtn.trigger('click')
+    const emitted = wrapper.emitted('save')?.[0]?.[0] as typeof baseConfig
+    expect(emitted.reviewers).toEqual([])
+  })
+
   it('submit emite cópia da config atual (incluindo maxParallel numérico)', async () => {
     const wrapper = mountForm()
     const maxInput = wrapper.findAll('input.uinput').find((i) => (i.element as HTMLInputElement).type === 'number')!

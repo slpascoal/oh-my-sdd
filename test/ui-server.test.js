@@ -96,6 +96,43 @@ test('review-config: ausente default, PUT inválido 400, PUT válido persiste', 
   const read = await json(await fetch(`${base}/api/projects/${id}/review-config`));
   assert.equal(read.body.source, 'file');
   assert.equal(read.body.config.reviewers[0].model, 'm1');
+
+  const disabledEmpty = { enabled: false, alwaysRun: false, reviewers: [], options: { maxParallel: 2, quorum: 'veto', grounding: true } };
+  const putEmpty = await json(await fetch(`${base}/api/projects/${id}/review-config`, {
+    method: 'PUT',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ config: disabledEmpty }),
+  }));
+  assert.equal(putEmpty.status, 200);
+  const afterEmpty = await json(await fetch(`${base}/api/projects/${id}/review-config`));
+  assert.equal(afterEmpty.body.source, 'file');
+  assert.equal(afterEmpty.body.config.enabled, false);
+  assert.deepEqual(afterEmpty.body.config.reviewers, []);
+});
+
+test('GET spec expõe metrics aditivo preservando campos atuais', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'oms-metrics-proj-'));
+  mkdirSync(join(dir, '.oh-my-sdd', 'specs', 'feat-m'), { recursive: true });
+  mkdirSync(join(dir, '.oh-my-sdd', 'runtime', 'sessions', 'archived'), { recursive: true });
+  mkdirSync(join(dir, '.oh-my-sdd', 'runtime', 'review', 'feat-m'), { recursive: true });
+  writeFileSync(join(dir, '.oh-my-sdd', 'specs', 'feat-m', 'spec.md'), '# Spec\n\n## 1. Intenção e Visão Geral\n\nPedido M.\n');
+  writeFileSync(join(dir, '.oh-my-sdd', 'specs', 'feat-m', 'tasks.md'), '- [x] 1. a\n- [ ] 2. b\n');
+  writeFileSync(join(dir, '.oh-my-sdd', 'runtime', 'sessions', 'archived', 'feat-m.json'), JSON.stringify({ slug: 'feat-m', status: 'done', startedAt: '2026-01-01T00:00:00Z', completedAt: '2026-01-01T00:10:00Z' }));
+  writeFileSync(join(dir, '.oh-my-sdd', 'runtime', 'review', 'feat-m', 'summary.json'), JSON.stringify({ verdict: 'APPROVE', startedAt: '2026-01-01T01:00:00Z', finishedAt: '2026-01-01T01:05:00Z', seats: [{ model: 'm1', persona: 'code-reviewer', status: 'valid', verdict: 'APPROVE', findings: [] }] }));
+  writeFileSync(join(dir, '.oh-my-sdd', 'runtime', 'review', 'feat-m', 'REVIEW.md'), '# Review\n');
+  const created = await json(await fetch(`${base}/api/projects`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ path: dir }) }));
+  const id = created.body.project.id;
+  const spec = await json(await fetch(`${base}/api/projects/${id}/specs/feat-m`));
+  assert.equal(spec.status, 200);
+  assert.match(spec.body.pedido, /Pedido M/);
+  assert.equal(spec.body.metrics.session.present, true);
+  assert.equal(spec.body.metrics.session.durationMs, 600000);
+  assert.equal(spec.body.metrics.review.durationMs, 300000);
+  assert.deepEqual(spec.body.metrics.tasks, { done: 1, total: 2, percent: 50 });
+  assert.equal(spec.body.metrics.review.rounds, 1);
+  const missing = await json(await fetch(`${base}/api/projects/${id}/specs/nao-existe`));
+  assert.equal(missing.status, 404);
+  await fetch(`${base}/api/projects/${id}`, { method: 'DELETE' });
 });
 
 test('traversal e método inválido são bloqueados', async () => {

@@ -124,7 +124,7 @@ When a session starts with an implementation in progress, you get a one-line res
 
 ## Local web UI (Nuxt 4 + Nuxt UI)
 
-A local browser interface served on `127.0.0.1` by the CLI itself — configure the review council and browse projects, constitutions and feature specs (with a short "what was asked" / "what was built" summary) without leaving the browser:
+A local browser interface served on `127.0.0.1` by the CLI itself — configure the review council and browse projects, constitutions and feature specs (with a short "what was asked" / "what was built" summary, spec detail tabs, grid/list views and a per-spec metrics dashboard for implementation time, review rework, task progress, council models and timeline) without leaving the browser:
 
 ```bash
 npx oh-my-sdd ui serve          # foreground server (default http://127.0.0.1:4780)
@@ -132,7 +132,7 @@ npx oh-my-sdd ui install        # global SessionStart hook: brings the UI up whe
 npx oh-my-sdd ui status|stop    # inspect or stop the running instance
 ```
 
-The UI edits the same `.oh-my-sdd/config/review.json` contract used by the CLI and never touches specs or code. It follows the system theme by default (`UColorModeSwitch` toggles light/dark), binds to localhost only, and runs on Node ≥ 18.18 (Node 22.22+ is only needed to build `ui/`). See the [Local Web UI docs](https://slpascoal.github.io/oh-my-sdd/ui/).
+The UI edits the same `.oh-my-sdd/config/review.json` contract used by the CLI (each reviewer row has a trash button to remove it) and never touches specs or code. Navigation uses a left sidebar (Home, project dropdown, theme switch at the footer); specs open in tabs (`Visão geral` / `Métricas` / `Artefatos`). It follows the system theme by default (`UColorModeSwitch` toggles light/dark), binds to localhost only, and runs on Node ≥ 18.18 (Node 22.22+ is only needed to build `ui/`). See the [Local Web UI docs](https://slpascoal.github.io/oh-my-sdd/ui/).
 
 ## Project layout
 

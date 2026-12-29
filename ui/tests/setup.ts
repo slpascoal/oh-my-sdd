@@ -38,6 +38,12 @@ export const commonStubs = {
   USelect: {
     props: ['modelValue', 'items'],
     emits: ['update:modelValue'],
-    template: '<select class="uselect" :value="modelValue" @change="$emit(\'update:modelValue\', $event.target.value)"><option v-for="i in items" :key="i" :value="i">{{ i }}</option></select>',
+    computed: {
+      normalized() {
+        const items = (this as unknown as { items: (string | { label: string; value: string })[] }).items ?? []
+        return items.map((i) => (typeof i === 'string' ? { label: i, value: i } : i))
+      },
+    },
+    template: '<select class="uselect" :value="modelValue" @change="$emit(\'update:modelValue\', $event.target.value)"><option v-for="i in normalized" :key="i.value" :value="i.value">{{ i.label }}</option></select>',
   },
 }
